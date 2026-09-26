@@ -1,135 +1,110 @@
-\documentclass[11pt, a4paper]{article}
+\documentclass[10pt, a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[default]{opensans}
-\usepackage[margin=0.5in]{geometry}
+\usepackage[margin=0.55in]{geometry}
 \usepackage{hyperref}
 \usepackage{enumitem}
 \usepackage{parskip}
+\usepackage{titlesec}
 
 \hypersetup{
     colorlinks=true,
     urlcolor=blue,
+    pdftitle={Alex Soares Prestes --- Curriculo},
+    pdfauthor={Alex Soares Prestes},
 }
 
-\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=*}
+\setlist[itemize]{itemsep=2pt, topsep=2pt, leftmargin=*}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-7pt}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+
+\newcommand{\cargo}[3]{%
+    \textbf{#1} \hfill \textbf{#2} \\
+    \textit{#3}\vspace{1pt}
+}
+\newcommand{\projeto}[2]{%
+    \textbf{#1} \hfill \textbf{#2}\vspace{1pt}
+}
 
 \begin{document}
 
 % --- Header ---
 \begin{center}
-    {\Huge \textbf{ALEX SOARES PRESTES}} \\[0.2cm]
-    {\large Machine Learning Engineer | Data \& ML Pipelines | Performance-Critical Systems} \\[0.2cm]
+    {\Huge \textbf{ALEX SOARES PRESTES}} \\[0.15cm]
+    {\large Cientista de Dados | Machine Learning \& Engenharia de Dados} \\[0.15cm]
     {\small Bauru, SP | \href{mailto:alex.prestes@outlook.com.br}{alex.prestes@outlook.com.br} | (14) 99728-8656} \\
     {\small \href{https://linkedin.com/in/alexsprestes}{linkedin.com/in/alexsprestes} | \href{https://github.com/AlexPrestes}{github.com/AlexPrestes}}
 \end{center}
 
-\vspace{-5pt}
-
 % --- Resumo ---
-\section*{Resumo Profissional}
-\vspace{-5pt}
+\section*{Resumo}
 
-Engenheiro de Machine Learning com experiência na resolução de problemas de dados e sistemas em contextos onde desempenho, custo computacional e auditabilidade são condições de viabilidade. Atua na construção de pipelines de dados e Machine Learning ponta a ponta, com foco em viabilização operacional, escalabilidade algorítmica e validação estatística rigorosa.
-
-Especialista em otimização de performance em Python, engenharia de pipelines e modelagem em grafos, com experiência prática em integração com sistemas corporativos (SAP Business One) e suporte à tomada de decisão técnica. Bacharel em Física (USP), utilizando formação científica como base para rigor metodo-lógico, reprodutibilidade e análise crítica de modelos. Atualmente cursando MBA em Data Science \& Analytics (USP/ESALQ).
-
-\vspace{-5pt}
+Cientista de dados com trajetória que vai da operação à modelagem: comecei automatizando o estoque de uma distribuidora em Excel, participei da implantação do ERP e estruturei a área de dados e TI da empresa --- e fui buscar na Física (USP) a base formal que faltava. Hoje entrego a modelagem e a engenharia que a sustenta: análise de sobrevivência, ML em grafos, integração de modelos de visão e pipelines com contratos de dados. O padrão é o mesmo desde o início: encontrar onde o sistema erra em silêncio --- uma métrica que responde à pergunta errada, um filtro que erra por construção, um experimento que não termina --- e tornar essa falha visível cedo, com nome e número. MBA em Data Science \& Analytics (USP/ESALQ) em andamento.
 
 % --- Experiência ---
 \section*{Experiência Profissional}
-\vspace{-5pt}
 
-\subsection*{Engenheiro de Machine Learning — Consultoria Técnica (Nov/2025)}
-\textit{Remoto, Brasil}
+\cargo{Cientista de Dados --- Obras Online}{Jan/2026 -- Ago/2026}{Remoto | Departamento de Pesquisa --- dados de construção civil}
 \begin{itemize}
-    \item Reengenharia e otimização de pipeline de Machine Learning para \textbf{link prediction em grafos biológicos (PPI)}, tornando o experimento computacionalmente viável.
-    \item Modelagem completa do pipeline (ingestão, amostragem, treino e validação), viabilizando sua execução por meio de ganho de \textbf{163x em performance} e \textbf{329x em escalabilidade}.
-    \item Otimização vetorial e uso de \textbf{álgebra linear esparsa} para cálculo de features estruturais em \textbf{34 milhões de pares de nós}, viabilizando a execução do pipeline em \textbf{4,4 segundos} sob restrições estritas de hardware (notebook i5, 10GB RAM).
-    \item Desenvolvimento de \textbf{K-Fold customizado para grafos}, garantindo ausência de data leakage e confiabilidade dos resultados para tomada de decisão técnica.
-    \item Implementação de validação estatística (teste t pareado), documentação integral do pipeline e garantia de \textbf{reprodutibilidade e auditabilidade dos resultados}.
+    \item \textbf{Progressão de obras por análise de sobrevivência.} Sobre $\sim$122 mil obras e $\sim$585 mil registros de contato, fases mais curtas que o ciclo de 120 dias nunca eram observadas e apareciam como saltos na matriz de transição. Reconstruí a linha do tempo fundindo duas fontes de eventos e modelei cada tentativa de contato como \textbf{sobrevivência em tempo discreto}, com tentativas sem desfecho tratadas como censura. \textbf{Criou o acompanhamento mensal da progressão}, que não existia --- declarando explicitamente que as duas mudanças de processo do período não eram separáveis com os dados disponíveis.
+    \item \textbf{Triagem de duplicidade com \textit{fuzzy matching}.} Similaridade ponderada entre campos de identificação e endereço, com paralelização e score explicável ao revisor. \textbf{Virou processo recorrente da equipe de cadastro}, com fila ordenada por confiança no lugar de revisão manual sem prioridade.
+    \item \textbf{Vixen --- plataforma de coleta e classificação de imagens.} Reestruturei um monolito executado à mão em três serviços (UI, API FastAPI e \textit{worker}) sob Docker, com \textbf{classificação por modelos de visão plugáveis} (OpenAI, Groq, OpenRouter, Ollama) e validação humana. PostgreSQL como único ponto de coordenação --- fila em tabela, \textit{claim} atômico, recuperação após \textit{crash} e \textit{backpressure}; RabbitMQ e Redis avaliados e dispensados. Autenticação JWT/Argon2, RBAC orientado a dados e segredos fora das variáveis de ambiente. \textbf{Em implantação em VPS}, atrás de proxy reverso.
+    \item \textbf{Métricas que medem o que dizem medir.} Recusei, com justificativa documentada, reprovar imagens para abrir vaga na remessa --- as métricas de acerto do modelo passariam a medir escassez, não qualidade --- e barrei a aplicação do classificador sobre a escolha da analista. Conduzi a análise de equivalência entre provedores de visão para substituir um modelo em descontinuação.
+    \item \textbf{Biblioteca interna de dados (\texttt{ool-data}).} Projetei a biblioteca em camadas (\textit{raw}, \textit{clean}, \textit{business}, \textit{metrics}), com cache, versionamento semântico e CHANGELOG; migrei a origem de SQL Server via VPN para API HTTP \textbf{sem alterar a interface} consumida pelas análises; escrevi testes de contrato para 11 \textit{endpoints}, que detectaram 15 campos novos na fonte antes que qualquer análise quebrasse. \textbf{Tornou-se a base comum de todas as análises da área.}
 \end{itemize}
 
-\vspace{-5pt}
-
-\subsection*{Analista de Dados – Gemmini (Dez/2024 – Fev/2025)}
+\cargo{Machine Learning Engineer --- Consultoria independente}{Nov/2025}{Remoto | Pipeline de link prediction para pesquisa de mestrado (ICMC-USP)}
 \begin{itemize}
-    \item Atuação técnica no suporte à implantação do \textbf{SAP Business One}, com foco em análise de dados logísticos durante a fase de transição.
-    \item Análise e reconciliação de divergências entre estoque físico, registros sistêmicos e informações fiscais.
-    \item Desenvolvimento de automações em \textbf{Python e Excel} para validação de dados e geração de relatórios operacionais.
-    \item Apoio técnico à identificação de inconsistências em fluxos de dados entre sistemas corporativos.
+    \item \textbf{Viabilização de um experimento que não terminava.} O cálculo de features topológicas em NetworkX, par a par e com cópia do grafo, não rodava sobre o interactoma humano (\textbf{34 milhões de pares de nós}). Depois de multiprocessing (insuficiente) e NumPy (32 GB de RAM), reescrevi as nove features como \textbf{produtos matriciais esparsos} e derivei analiticamente a remoção da aresta-alvo, eliminando o \textit{data leakage} sem copiar o grafo. \textbf{Cálculo completo em $\sim$35 s, com pico de 4,6 GiB} --- dentro do limite de 10 GB da máquina da cliente.
+    \item \textbf{Protocolo de avaliação.} \textit{K-fold} próprio para grafos (10 \textit{folds}, negativos 2:1), conjunto experimental independente (Y2H) e \textbf{7 configurações de modelo} --- regressão logística, LightGBM, XGBoost, SGD \textit{elastic-net} e MLP --- por AUROC, AUPRC e P@500. Equivalência com a versão original comprovada por teste t pareado e Wilcoxon (diferença máxima $\sim10^{-6}$).
+    \item \textbf{Desfecho:} dissertação depositada no ICMC-USP em ago/2026, com agradecimento nominal: \textit{``sem ele, o interactoma humano estaria rodando ad aeternum em minha máquina''}.
 \end{itemize}
 
-\vspace{-5pt}
-
-\subsection*{Analista de Dados – Completa Atacadista (Set/2010 – Nov/2013)}
+\cargo{Analista de Dados --- Gemmini}{Dez/2024 -- Fev/2025}{Bauru, SP | Almoxarifado durante implantação de ERP}
 \begin{itemize}
-    \item Liderança técnica na migração de processos manuais em Excel para o \textbf{ERP SAP Business One}.
-    \item Automação de relatórios com \textbf{SQL e VBA}, reduzindo em até 70\% o tempo de execução de rotinas.
-    \item Criação de \textbf{dashboards estratégicos} de vendas e estoque utilizados diretamente no suporte à tomada de decisão gerencial.
-    \item Desenvolvimento de integrações de sistemas usando \textbf{Python e Shell Script}, aumentando a confiabilidade dos dados corporativos.
+    \item Reconciliação entre estoque físico, registro sistêmico e informação fiscal na implantação do SAP Business One, com automações em Python e Excel para validação e relatórios operacionais.
 \end{itemize}
 
-\vspace{-5pt}
+\cargo{Completa Atacadista}{Jan/2007 -- Set/2013}{Bauru, SP | Distribuição atacadista B2B --- de separador de pedidos à criação da área de TI}
+\begin{itemize}
+    \item \textbf{Analista de Dados e TI (Nov/2010 -- Set/2013).} Chamado de volta para criar o departamento de TI de uma empresa de $\sim$30 funcionários dependente de SAP, servidores e relatórios; delegei suporte a uma contratação dedicada e concentrei a atuação em dados. \textbf{Redefini a métrica de desempenho de produto}: a média de unidades vendidas favorecia embalagens grandes, e a \textbf{frequência de venda} tornou as curvas ABC representativas e alinhou compras, vendas e diretoria. Reescrevi consultas críticas com CTEs e \textit{views}, com uma definição única por métrica. Saída planejada com a diretoria, seguida de seis meses como consultor para transferência de conhecimento.
+    \item \textbf{Faturamento e Análise de Dados (Jan/2007 -- Set/2009).} Estruturei cadastro, pedidos e estoque em Excel e VBA: a montagem de pedidos caiu de 30--40 para 5--10 minutos e o estoque passou a estar correto no início do expediente. Participei da escolha do SAP Business One e migrei o histórico de 2007--2008 para o banco antes da virada, com o ERP entrando como sistema transacional e base analítica no mesmo dia.
+\end{itemize}
+
+\textbf{Outras experiências:} Suporte Técnico --- Smart Computadores (Jul/2015 -- Nov/2016); Responsável Técnico Químico --- DER/SP, por concurso público (Set/2009 -- Jul/2010).
+
+% --- Projetos ---
+\section*{Projetos e Atividades Acadêmicas}
+
+\projeto{TCC --- Análise de fundos de investimento utilizando grafo de visibilidade, USP/IFSC}{2023}
+\begin{itemize}
+    \item Pipeline completo sobre informes mensais da CVM (2016--2023): séries convertidas em grafos de visibilidade, sete métricas topológicas, TIR por solução numérica e Random Forest para importância de variáveis. O limite do método em séries curtas foi medido (corte em 36 pontos) e registrado como limitação explícita.
+\end{itemize}
+
+\projeto{Kenshi Translator Toolkit --- biblioteca Python no PyPI (MIT)}{2025 -- 2026}
+\begin{itemize}
+    \item Parser e \textit{encoder} de formato binário sem especificação pública, com invariante \texttt{dump(load(x)) == x} verificado byte a byte contra 239 mil registros da instalação do jogo. Sem dependências de runtime, com usuários externos.
+\end{itemize}
+
+\projeto{GEPAC --- Grupo de Estudos de Programação Aplicada à Ciência, USP/IFSC}{2019 -- 2021}
+\begin{itemize}
+    \item Co-fundador e instrutor de Python científico (NumPy, SciPy, Matplotlib); instrutor também no Grupy-Sanca. Antes disso, classificador Naive Bayes implementado do zero em R e apresentado em pôster na disciplina de Inteligência Artificial (2018).
+\end{itemize}
 
 % --- Formação ---
 \section*{Formação Acadêmica}
-\vspace{-5pt}
 
-\textbf{MBA em Data Science \& Analytics} — USP/ESALQ \hfill \textbf{(Mai/2025 – Dez/2026)} (em andamento) \\
-
-\vspace{-5pt}
-
-\textbf{Bacharelado em Física} — USP/IFSC \hfill \textbf{(Jan/2017 – Jul/2023)} \\
-TCC: Análise de séries temporais financeiras por meio de \textbf{grafos de visibilidade}, com foco em extração de métricas topológicas e modelagem supervisionada.
-
-\vspace{-5pt}
-
-% --- Atividades ---
-\section*{Atividades Relevantes}
-
-\subsection*{Análise de Séries Temporais Financeiras via Grafos de Visibilidade e Machine Learning (TCC)}
-\textit{USP – Instituto de Física de São Carlos}
-\begin{itemize}
-    \item Desenvolvimento de pipeline completo para modelagem de séries temporais financeiras utilizando \textbf{Visibility Graphs}.
-    \item Extração automatizada de métricas topológicas para composição de vetores de features.
-    \item Treinamento e validação de modelos supervisionados (\textbf{Random Forest Regressor}), com análise de importância de variáveis.
-    \item Geração de insights interpretáveis a partir da relação entre estrutura dos grafos e comportamento dos fundos.
-\end{itemize}
-
-\subsection*{Kenshi Translator Toolkit — Biblioteca Python publicada no PyPI (2025)}
-\textit{Projeto independente}
-\begin{itemize}
-    \item Engenharia reversa completa do formato binário \textbf{.mod}, com desenvolvimento de parser e encoder robustos.
-    \item Arquitetura modular com separação entre domínio e infraestrutura, empacotamento e publicação no \textbf{PyPI}.
-    \item Biblioteca ativa com usuários externos, distribuída publicamente via \texttt{pip}.
-\end{itemize}
-
-\subsection*{GEPAC — Grupo de Estudos em Programação Científica (2019 – 2021)}
-\textit{USP – Instituto de Física de São Carlos}
-\begin{itemize}
-    \item Co-fundador e organizador de grupo técnico focado em computação científica e programação de alto desempenho.
-    \item Elaboração e apresentação de palestras técnicas com material autoral.
-    \item Produção de materiais públicos e projetos educacionais com código aberto.
-    \item Instrutor de Python científico e contribuidor do \textbf{Grupy-Sanca}.
-\end{itemize}
-
-\subsection*{Atuação Técnica Colaborativa em Projetos Acadêmicos (2017 – 2024)}
-\textit{USP – IFSC e colaborações informais}
-\begin{itemize}
-    \item Apoio técnico recorrente a projetos em \textbf{Machine Learning}, \textbf{computação científica} e \textbf{visão computacional}.
-    \item Implementação, análise de erros, experimentação computacional e validação de resultados.
-    \item Colaborações técnicas sem vínculo formal ou autoria científica.
-\end{itemize}
+\textbf{MBA em Data Science \& Analytics} --- USP/ESALQ \hfill Mai/2025 -- Dez/2026 (em andamento) \\
+\textbf{Bacharelado em Física} --- USP / Instituto de Física de São Carlos \hfill Jan/2017 -- Jul/2023 \\
+\textbf{Técnico em Química} --- Prêmio Lavoisier (CRQ) de melhor aluno da turma \hfill 2008 -- 2009
 
 % --- Competências ---
 \section*{Competências Técnicas}
-\begin{itemize}
-    \item \textbf{Data Science \& ML}: pipelines de Machine Learning, validação cruzada, métricas, feature engineering, modelagem em grafos.
-    \item \textbf{Engenharia de Dados}: pipelines ETL/ELT, integração com sistemas transacionais, versionamento e auditoria de dados.
-    \item \textbf{Performance \& Escalabilidade}: NumPy, SciPy, álgebra linear esparsa, profiling e otimização vetorial sob restrições de hardware.
-    \item \textbf{Ferramentas}: Python, SQL, Git, Docker, GitHub Actions, SAP B1, Power BI.
-\end{itemize}
+
+\textbf{Modelagem:} análise de sobrevivência, link prediction em grafos, classificação, \textit{fuzzy matching}, validação cruzada, testes estatísticos (t pareado, Wilcoxon), métricas de ranqueamento (AUROC, AUPRC, P@k). \\
+\textbf{Python:} NumPy, SciPy (álgebra esparsa), pandas, Polars, scikit-learn, LightGBM, XGBoost, NetworkX, FastAPI, Streamlit, Altair, pytest. \\
+\textbf{IA aplicada:} integração de modelos de visão via API (OpenAI, Groq, OpenRouter) e local (Ollama), avaliação comparativa entre provedores. \\
+\textbf{Dados \& Infraestrutura:} SQL (CTEs, \textit{views}, otimização), PostgreSQL, SQL Server, APIs REST e OAuth, Docker/compose, Git, GitHub Actions, PyPI, Zoho Analytics, SAP Business One.
 
 \end{document}
-
