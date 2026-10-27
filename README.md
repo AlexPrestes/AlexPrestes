@@ -14,54 +14,51 @@
 
 ## 👋 Sobre mim
 
-Sou **Machine Learning Engineer** com foco em **computação científica**, otimização de performance em Python e construção de pipelines escaláveis.  
-Formado em **Física (USP)** e cursando MBA em **Data Science & Analytics (USP/ESALQ)**.
+Sou **cientista de dados**: entrego a modelagem e a engenharia que a sustenta.
 
-Atuo na interseção entre **engenharia**, **modelagem matemática** e **alto desempenho**, com ênfase em:
+Comecei em 2007 automatizando o estoque de uma distribuidora em Excel, participei da implantação do ERP e estruturei a área de dados e TI da empresa. Fui buscar na **Física (USP)** a base formal que faltava e hoje curso o MBA em **Data Science & Analytics (USP/ESALQ)**.
 
-- pipelines sólidos e reprodutíveis  
-- vetorização, matrizes esparsas e otimizações avançadas  
-- grafos e análise estrutural  
-- engenharia de software aplicada a ML  
+Trabalhos recentes:
+
+- **Obras Online (2026)** — biblioteca de dados que virou a base comum das análises da área, com contratos que detectam mudanças de schema na fonte; análise de sobrevivência sobre ~122 mil obras; e a reestruturação de uma plataforma de validação de imagens com VLM que, em uso diário, dobrou a meta de obras avaliadas por dia.
+- **Consultoria em ML (2025)** — reescrevi com álgebra linear esparsa o cálculo de features de um pipeline de link prediction sobre o interactoma humano: 34 milhões de pares em ~35 s, sem *data leakage*. A dissertação que dependia dele foi depositada no ICMC-USP.
+
+O padrão é o mesmo desde o início: encontrar onde o sistema erra em silêncio e tornar a falha visível cedo, com nome e número.
 
 ---
 
 ## 🚀 Competências Técnicas
 
-**Machine Learning & Modelagem:**  
-Classificação, regressão, séries temporais, engenharia de atributos, validação cruzada, testes estatísticos.
+**Modelagem:**
+Análise de sobrevivência, link prediction em grafos, classificação, *fuzzy matching*, validação cruzada, testes estatísticos.
 
-**Python & Performance:**  
-Pandas, NumPy, SciPy, Scikit-learn, NetworkX, álgebra linear esparsa, profiling e otimização vetorial.
+**IA aplicada:**
+Classificação de imagens com VLM via API (OpenRouter, Groq) e local (Ollama), análise de equivalência entre modelos.
 
-**Dados & Automação:**  
-SQL, Power BI, Excel/VBA, Shell Script, integrações com ERP (SAP B1).
+**Python:**
+NumPy, SciPy (álgebra esparsa), pandas, Polars, scikit-learn, XGBoost, NetworkX, FastAPI, Streamlit, pytest.
 
-**DevOps & Infra:**  
-Git, Docker, GitHub Actions, publicação em PyPI.
-
-**Computação Científica:**  
-Simulações numéricas, algoritmos em grafos, Julia, análise estrutural.
+**Dados & Infraestrutura:**
+SQL, PostgreSQL, SQL Server, contratos de dados, Docker, Git, GitHub Actions, PyPI, Databricks/PySpark (básico), Power BI (básico), SAP Business One.
 
 ---
 
 ## 📌 Projetos em Destaque
 
-### 🔹 [Kenshi Translator Toolkit (2025)](https://github.com/AlexPrestes/kenshi-translator-toolkit)
-Biblioteca Python publicada no **PyPI** para leitura, manipulação e reconstrução de arquivos binários `.mod`.  
-Foco em **parsing estruturado**, encoder binário, arquitetura limpa e empacotamento profissional.
+### 🔹 [Kenshi Translator Toolkit](https://github.com/AlexPrestes/kenshi-translator-toolkit)
+Biblioteca Python publicada no **PyPI** para ler, traduzir e reconstruir os arquivos binários `.mod` do Kenshi, um formato sem especificação pública.
+A leitura integral é garantida pelo invariante `dump(load(x)) == x`, verificado byte a byte contra 239 mil registros da instalação do jogo.
 
-### 🔹 [Visibility Graphs — Financial Time Series (TCC | USP)](https://github.com/AlexPrestes/financial-visibility-graphs)
-Transformação de séries financeiras em grafos de visibilidade, extração de métricas topológicas e modelagem com ML.
+### 🔹 Fundos imobiliários por grafos de visibilidade (TCC | USP)
+Séries mensais da CVM transformadas em grafos de visibilidade, com métricas topológicas e Random Forest para descobrir quais variáveis explicam a rentabilidade dos fundos.
 
 ### 🔹 [GEPAC — Programação Científica](https://github.com/gepac)
-Materiais, simulações e projetos públicos sobre computação científica, Python e Julia.
+Grupo que co-fundei na USP São Carlos para aproximar estudantes da computação científica, com aulas e material público de Python científico.
 
 ---
 
 ## 📚 Interesses
 
-Computação científica, algoritmos em grafos, otimização, desempenho em Python, modelagem matemática e engenharia de ML.
+Modelagem estatística, ML em grafos, otimização, qualidade de dados e desempenho em Python.
 
 Se quiser conversar sobre dados, ciência ou algoritmos, será um prazer! 🚀
-

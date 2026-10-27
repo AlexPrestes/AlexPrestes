@@ -1,0 +1,106 @@
+\documentclass[10pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default]{opensans}
+\usepackage[margin=0.55in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{needspace}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue,
+    pdftitle={Alex Soares Prestes --- Curriculo (ML e IA)},
+    pdfauthor={Alex Soares Prestes},
+}
+
+\setlist[itemize]{itemsep=3pt, topsep=3pt, leftmargin=*}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-7pt}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\newcommand{\cargo}[3]{%
+    \needspace{6\baselineskip}%
+    \textbf{#1} \hfill \textbf{#2} \\
+    \textit{#3}\vspace{2pt}
+}
+\newcommand{\projeto}[2]{%
+    \needspace{5\baselineskip}%
+    \textbf{#1} \hfill \textbf{#2}\vspace{2pt}
+}
+
+\begin{document}
+
+\begin{center}
+    {\Huge \textbf{ALEX SOARES PRESTES}} \\[0.15cm]
+    {\large Cientista de Dados | Machine Learning e IA Aplicada} \\[0.15cm]
+    {\small Bauru, SP | \href{mailto:alex.prestes@outlook.com.br}{alex.prestes@outlook.com.br} | (14) 99728-8656} \\
+    {\small \href{https://linkedin.com/in/alexsprestes}{linkedin.com/in/alexsprestes} | \href{https://github.com/AlexPrestes}{github.com/AlexPrestes}}
+\end{center}
+
+\section*{Resumo}
+
+Cientista de dados que leva modelos do experimento a aplicações em uso. Reestruturei uma plataforma de validação de imagens com VLM que, em uso diário, dobrou a meta de obras avaliadas por dia; modelei a progressão de cerca de 122 mil obras com análise de sobrevivência; e tornei viável um pipeline de machine learning em grafos sobre 34 milhões de pares. Trabalho com dados há mais de quinze anos, da operação e do ERP à formação em Física (USP), e cursando o MBA em Data Science \& Analytics (USP/ESALQ).
+
+\section*{Experiência Profissional}
+
+\cargo{Cientista de Dados --- Obras Online}{Jan/2026 -- Ago/2026}{Remoto | Departamento de Pesquisa, dados de construção civil}
+\begin{itemize}
+    \item \textbf{Vixen, plataforma de validação de imagens com VLM.} A classificação de fachadas por VLM rodava num monolito executado à mão numa máquina local, dependente só da API da Groq, e não havia como medir o trabalho de validação. Reestruturei o sistema em três serviços (interface, API em FastAPI e worker) com Docker e PostgreSQL, portei a classificação para o OpenRouter e conduzi a análise de equivalência entre modelos para substituir um modelo em descontinuação. A reserva de cada obra passou a registrar quem avaliou e em quanto tempo, e a tela passou a mostrar todas as imagens da obra de uma vez. Em uso diário, o tempo de avaliação passou a ser medido e a meta de obras avaliadas por dia dobrou.
+    \item \textbf{Avaliação de modelo que mede o que diz medir.} Foi proposto reprovar as imagens de pior qualidade para abrir vaga na remessa. Recusei com justificativa documentada, porque as métricas de acerto do modelo passariam a medir falta de vaga, e não qualidade; pelo mesmo motivo, impedi que o classificador fosse aplicado sobre a escolha da analista. As métricas continuaram medindo qualidade.
+    \item \textbf{Progressão de obras com análise de sobrevivência.} Em cerca de 122 mil obras e 585 mil registros de contato, as fases mais curtas que o ciclo de 120 dias nunca eram observadas. Reconstruí a linha do tempo a partir de duas fontes de eventos e modelei cada tentativa de contato como sobrevivência em tempo discreto, tratando as tentativas sem desfecho como censura. Criou o acompanhamento mensal da progressão, que não existia, com a limitação dos dados declarada.
+    \item \textbf{Triagem de duplicidade com fuzzy matching.} O cadastro acumulava obras e empresas duplicadas, revisadas manualmente e sem prioridade. Implementei similaridade ponderada entre campos de identificação e endereço, com processamento paralelo e uma pontuação que o revisor consegue interpretar. Virou processo recorrente da equipe de cadastro.
+    \item \textbf{Base comum de dados para as análises.} Cada análise reimplementava a própria limpeza, e o mesmo indicador saía diferente conforme quem o calculava. Projetei a biblioteca interna ool-data, organizada em camadas de dados brutos, limpos, de negócio e de métricas, com testes de contrato contra a fonte. Tornou-se a base comum de todas as análises da área.
+\end{itemize}
+
+\cargo{Machine Learning Engineer --- Consultoria independente}{Nov/2025}{Remoto | Pipeline de link prediction para pesquisa de mestrado no ICMC-USP}
+\begin{itemize}
+    \item \textbf{Viabilização de um experimento que não escalava.} O código recebido calculava cinco features em NetworkX, par a par, sobre uma amostra de cerca de 100 mil pares, e sem descontar a aresta-alvo, o que vazava o rótulo para as features. A metodologia de referência exigia 34 milhões de pares por fold. Reescrevi nove features topológicas como produtos de matrizes esparsas e derivei analiticamente a remoção da aresta-alvo, eliminando o vazamento sem copiar o grafo. As features dos 34 milhões de pares passaram a ser calculadas em cerca de 35 segundos, com pico de 4,6 GiB de memória.
+    \item \textbf{Infraestrutura de avaliação.} Havia apenas as interações conhecidas, sem exemplos negativos nem validação adequada a grafos. Construí o dataset, uma validação cruzada própria para grafos e a integração de um conjunto experimental independente, com equivalência numérica à implementação de referência comprovada por teste t pareado e Wilcoxon. A pesquisadora passou a treinar e comparar modelos sobre o interactoma completo, com cada fold rodando em cerca de 8 minutos.
+\end{itemize}
+
+\cargo{Analista de Logística com foco em dados --- Gemmini}{Dez/2024 -- Fev/2025}{Bauru, SP | Almoxarifado durante a implantação de ERP}
+\begin{itemize}
+    \item \textbf{Virada de sistema.} A implantação do SAP Business One corria sem que estoque físico, registro no sistema e informação fiscal concordassem. Reconciliei as três fontes e automatizei a validação e os relatórios em Python e Excel. As inconsistências passaram a ser detectadas nos fluxos entre sistemas, e não no inventário.
+\end{itemize}
+
+\cargo{Completa Atacadista}{Jan/2007 -- Set/2013}{Bauru, SP | Distribuição atacadista B2B, de separador de pedidos à criação da área de TI}
+\begin{itemize}
+    \item \textbf{A métrica que respondia à pergunta errada.} A média de unidades vendidas favorecia produtos em embalagens grandes e escondia os de alta recorrência. Defini com a área de compras a frequência de venda, isto é, em quantos pedidos o item aparece. As curvas ABC passaram a representar a demanda real e alinharam compras, vendas e diretoria.
+\end{itemize}
+
+\textbf{Outras experiências:} Suporte Técnico, Smart Computadores (Jul/2015 -- Nov/2016); Responsável Técnico Químico, DER/SP, por concurso público (Set/2009 -- Jul/2010).
+
+\section*{Projetos}
+
+\projeto{TCC em Física --- Fundos de investimento com grafos de visibilidade, USP/IFSC}{2023}
+\begin{itemize}
+    \item \textbf{Séries temporais curtas.} Avaliar fundos imobiliários a partir de séries mensais curtas e irregulares da CVM (2016 a 2023). Construí o pipeline de coleta, transformação das séries em grafos de visibilidade, extração de sete métricas topológicas e Random Forest para importância de variáveis. As variáveis relevantes foram todas ligadas a gasto e retorno, e o limite do método em séries curtas foi medido e declarado.
+\end{itemize}
+
+\projeto{Kenshi Translator Toolkit --- biblioteca Python publicada no PyPI}{2025 -- 2026}
+\begin{itemize}
+    \item \textbf{Formato binário sem documentação.} O parser de referência descartava dados durante a leitura, e os erros só apareciam no fim como texto faltando. Separei a leitura integral do arquivo da extração do texto traduzível. Qualquer arquivo lido e regravado passou a sair idêntico ao original, verificado contra 239 mil registros do jogo.
+\end{itemize}
+
+\projeto{GEPAC --- Grupo de Estudos de Programação Aplicada à Ciência, USP/IFSC}{2019 -- 2021}
+\begin{itemize}
+    \item \textbf{Computação científica para estudantes.} Estudantes chegavam aos laboratórios de Física sem base de programação. Co-fundei o grupo e dei as aulas introdutórias de Python científico, com material próprio. O grupo se institucionalizou, com material e projetos públicos.
+\end{itemize}
+
+\section*{Formação Acadêmica}
+
+\textbf{MBA em Data Science \& Analytics} --- USP/ESALQ \hfill Mai/2025 -- em andamento \\
+\textbf{Bacharelado em Física} --- USP, Instituto de Física de São Carlos \hfill Jan/2017 -- Jul/2023 \\
+\textbf{Técnico em Química} --- Prêmio Lavoisier (CRQ) de melhor aluno da turma \hfill 2008 -- 2009
+
+\section*{Competências Técnicas}
+
+\textbf{Machine learning e estatística:} análise de sobrevivência, link prediction em grafos, classificação, fuzzy matching, feature engineering, validação cruzada, testes estatísticos, métricas de avaliação (AUROC, AUPRC, precisão no topo) \\
+\textbf{IA aplicada:} classificação de imagens com VLM por API (OpenRouter, Groq) e local (Ollama), análise de equivalência entre modelos, integração de modelos em aplicações (FastAPI, Docker) \\
+\textbf{Python:} pandas, NumPy, SciPy, scikit-learn, XGBoost, NetworkX, Polars, FastAPI, Streamlit, pytest; PyTorch em uso acadêmico \\
+\textbf{Dados e ferramentas:} SQL, PostgreSQL, SQL Server, Docker, Git, GitHub Actions, Databricks e PySpark (básico), Kanban \\
+\textbf{Idiomas:} português nativo; inglês para leitura técnica.
+
+\end{document}
