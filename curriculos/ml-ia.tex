@@ -25,6 +25,9 @@
     \textbf{#1} \hfill \textbf{#2} \\
     \textit{#3}\vspace{2pt}
 }
+\newcommand{\ferramentas}[1]{%
+    {\small\textbf{Ferramentas:} #1}\par
+}
 \newcommand{\projeto}[2]{%
     \needspace{5\baselineskip}%
     \textbf{#1} \hfill \textbf{#2}\vspace{2pt}
@@ -41,52 +44,58 @@
 
 \section*{Resumo}
 
-Cientista de dados que leva modelos do experimento a aplicações em uso. Reestruturei uma plataforma de validação de imagens com VLM que, em uso diário, dobrou a meta de obras avaliadas por dia; modelei a progressão de cerca de 122 mil obras com análise de sobrevivência; e tornei viável um pipeline de machine learning em grafos sobre 34 milhões de pares. Trabalho com dados há mais de quinze anos, da operação e do ERP à formação em Física (USP), e cursando o MBA em Data Science \& Analytics (USP/ESALQ).
+Cientista de dados que integra modelos a aplicações em uso e avalia sua validade com rigor estatístico. Reestruturei uma plataforma de VLM que elevou a meta diária de 60 para 120 obras avaliadas e tornei viável um pipeline de machine learning em grafos sobre 34 milhões de pares. Bacharel em Física (USP), com MBA em Data Science \& Analytics (USP/ESALQ) em andamento e mais de quinze anos de trabalho com dados.
 
 \section*{Experiência Profissional}
 
 \cargo{Cientista de Dados --- Obras Online}{Jan/2026 -- Ago/2026}{Remoto | Departamento de Pesquisa, dados de construção civil}
+\ferramentas{Python, pandas, Polars, FastAPI, Docker, PostgreSQL, Streamlit, VLM por API (OpenRouter, Groq)}
 \begin{itemize}
-    \item \textbf{Vixen, plataforma de validação de imagens com VLM.} A classificação de fachadas por VLM rodava num monolito executado à mão numa máquina local, dependente só da API da Groq, e não havia como medir o trabalho de validação. Reestruturei o sistema em três serviços (interface, API em FastAPI e worker) com Docker e PostgreSQL, portei a classificação para o OpenRouter e conduzi a análise de equivalência entre modelos para substituir um modelo em descontinuação. A reserva de cada obra passou a registrar quem avaliou e em quanto tempo, e a tela passou a mostrar todas as imagens da obra de uma vez. Em uso diário, o tempo de avaliação passou a ser medido e a meta de obras avaliadas por dia dobrou.
-    \item \textbf{Avaliação de modelo que mede o que diz medir.} Foi proposto reprovar as imagens de pior qualidade para abrir vaga na remessa. Recusei com justificativa documentada, porque as métricas de acerto do modelo passariam a medir falta de vaga, e não qualidade; pelo mesmo motivo, impedi que o classificador fosse aplicado sobre a escolha da analista. As métricas continuaram medindo qualidade.
-    \item \textbf{Progressão de obras com análise de sobrevivência.} Em cerca de 122 mil obras e 585 mil registros de contato, as fases mais curtas que o ciclo de 120 dias nunca eram observadas. Reconstruí a linha do tempo a partir de duas fontes de eventos e modelei cada tentativa de contato como sobrevivência em tempo discreto, tratando as tentativas sem desfecho como censura. Criou o acompanhamento mensal da progressão, que não existia, com a limitação dos dados declarada.
-    \item \textbf{Triagem de duplicidade com fuzzy matching.} O cadastro acumulava obras e empresas duplicadas, revisadas manualmente e sem prioridade. Implementei similaridade ponderada entre campos de identificação e endereço, com processamento paralelo e uma pontuação que o revisor consegue interpretar. Virou processo recorrente da equipe de cadastro.
-    \item \textbf{Base comum de dados para as análises.} Cada análise reimplementava a própria limpeza, e o mesmo indicador saía diferente conforme quem o calculava. Projetei a biblioteca interna ool-data, organizada em camadas de dados brutos, limpos, de negócio e de métricas, com testes de contrato contra a fonte. Tornou-se a base comum de todas as análises da área.
+    \item \textbf{Plataforma de classificação de imagens com IA.} Dobrei a meta de obras avaliadas por dia, de 60 para 120, ao reestruturar o sistema em serviços com FastAPI, Docker e PostgreSQL e passar a medir o tempo de cada avaliação.
+    \item \textbf{Troca de modelo de IA.} Comparei modelos de visão para substituir um em descontinuação e migrei a classificação para o OpenRouter, acabando com a dependência de um único provedor.
+    \item \textbf{Métricas confiáveis do modelo.} Mantive a validação humana separada da seleção das imagens para envio, para que as métricas de acerto do modelo medissem qualidade, e não falta de vaga.
+    \item \textbf{Análise de sobrevivência.} Modelei os contatos com as obras como sobrevivência em tempo discreto e criei o acompanhamento mensal da progressão das obras, que antes não existia.
+    \item \textbf{Detecção de duplicidade com fuzzy matching.} Criei uma pontuação de similaridade que ordena os possíveis cadastros duplicados por confiança; virou rotina da equipe de cadastro.
+    \item \textbf{Biblioteca interna de dados.} Centralizei acesso, limpeza e testes dos dados em um pacote Python; os indicadores deixaram de variar conforme quem os calculava, e ele virou a base de todas as análises da área.
 \end{itemize}
 
 \cargo{Machine Learning Engineer --- Consultoria independente}{Nov/2025}{Remoto | Pipeline de link prediction para pesquisa de mestrado no ICMC-USP}
+\ferramentas{Python, NumPy, SciPy (matrizes esparsas), scikit-learn, XGBoost, NetworkX}
 \begin{itemize}
-    \item \textbf{Viabilização de um experimento que não escalava.} O código recebido calculava cinco features em NetworkX, par a par, sobre uma amostra de cerca de 100 mil pares, e sem descontar a aresta-alvo, o que vazava o rótulo para as features. A metodologia de referência exigia 34 milhões de pares por fold. Reescrevi nove features topológicas como produtos de matrizes esparsas e derivei analiticamente a remoção da aresta-alvo, eliminando o vazamento sem copiar o grafo. As features dos 34 milhões de pares passaram a ser calculadas em cerca de 35 segundos, com pico de 4,6 GiB de memória.
-    \item \textbf{Infraestrutura de avaliação.} Havia apenas as interações conhecidas, sem exemplos negativos nem validação adequada a grafos. Construí o dataset, uma validação cruzada própria para grafos e a integração de um conjunto experimental independente, com equivalência numérica à implementação de referência comprovada por teste t pareado e Wilcoxon. A pesquisadora passou a treinar e comparar modelos sobre o interactoma completo, com cada fold rodando em cerca de 8 minutos.
+    \item \textbf{Pipeline de ML em grafos que não rodava.} Reescrevi o cálculo de features com matrizes esparsas: 34 milhões de pares por fold em cerca de 35 segundos e 4,6 GiB de RAM, dentro do limite da máquina da pesquisadora, e sem data leakage.
+    \item \textbf{Validação e entrega.} Montei o dataset e a validação cruzada para grafos e comprovei a equivalência com o código original por testes estatísticos. Com cada fold rodando em cerca de 8 minutos, a dissertação foi depositada.
 \end{itemize}
 
 \cargo{Analista de Logística com foco em dados --- Gemmini}{Dez/2024 -- Fev/2025}{Bauru, SP | Almoxarifado durante a implantação de ERP}
+\ferramentas{Excel, Power Query, SAP Business One}
 \begin{itemize}
-    \item \textbf{Virada de sistema.} A implantação do SAP Business One corria sem que estoque físico, registro no sistema e informação fiscal concordassem. Reconciliei as três fontes e automatizei a validação e os relatórios em Python e Excel. As inconsistências passaram a ser detectadas nos fluxos entre sistemas, e não no inventário.
+    \item \textbf{Reconciliação de dados na troca de ERP.} Automatizei a conferência entre estoque físico, sistema e dados fiscais; as inconsistências passaram a ser detectadas nos fluxos entre sistemas, e não mais no inventário.
 \end{itemize}
 
 \cargo{Completa Atacadista}{Jan/2007 -- Set/2013}{Bauru, SP | Distribuição atacadista B2B, de separador de pedidos à criação da área de TI}
+\ferramentas{SQL, SAP}
 \begin{itemize}
-    \item \textbf{A métrica que respondia à pergunta errada.} A média de unidades vendidas favorecia produtos em embalagens grandes e escondia os de alta recorrência. Defini com a área de compras a frequência de venda, isto é, em quantos pedidos o item aparece. As curvas ABC passaram a representar a demanda real e alinharam compras, vendas e diretoria.
+    \item \textbf{Nova métrica de demanda.} Troquei a média de unidades vendidas, distorcida pelo tamanho das embalagens, pela frequência de venda; as curvas ABC passaram a refletir a demanda real e a orientar as compras.
 \end{itemize}
 
-\textbf{Outras experiências:} Suporte Técnico, Smart Computadores (Jul/2015 -- Nov/2016); Responsável Técnico Químico, DER/SP, por concurso público (Set/2009 -- Jul/2010).
+\textbf{Outras experiências:} Suporte Técnico, Smart Computadores (Jul/2015 -- Nov/2016);\newline Responsável Técnico Químico, DER/SP, por concurso público (Set/2009 -- Jul/2010).
 
 \section*{Projetos}
 
 \projeto{TCC em Física --- Fundos de investimento com grafos de visibilidade, USP/IFSC}{2023}
+\ferramentas{Python, pandas, scikit-learn, ts2vg}
 \begin{itemize}
-    \item \textbf{Séries temporais curtas.} Avaliar fundos imobiliários a partir de séries mensais curtas e irregulares da CVM (2016 a 2023). Construí o pipeline de coleta, transformação das séries em grafos de visibilidade, extração de sete métricas topológicas e Random Forest para importância de variáveis. As variáveis relevantes foram todas ligadas a gasto e retorno, e o limite do método em séries curtas foi medido e declarado.
+    \item Com Random Forest, identifiquei as variáveis que explicam a rentabilidade de fundos imobiliários a partir de séries da CVM convertidas em grafos; todas eram ligadas a gasto e retorno.
 \end{itemize}
 
-\projeto{Kenshi Translator Toolkit --- biblioteca Python publicada no PyPI}{2025 -- 2026}
+\projeto{\href{https://github.com/AlexPrestes/kenshi-translator-toolkit}{Kenshi Translator Toolkit} --- biblioteca Python publicada no PyPI}{2025 -- 2026}
 \begin{itemize}
-    \item \textbf{Formato binário sem documentação.} O parser de referência descartava dados durante a leitura, e os erros só apareciam no fim como texto faltando. Separei a leitura integral do arquivo da extração do texto traduzível. Qualquer arquivo lido e regravado passou a sair idêntico ao original, verificado contra 239 mil registros do jogo.
+    \item Leitor de um formato binário sem documentação pública: arquivos lidos e regravados saem idênticos ao original, verificado byte a byte contra todos os arquivos do jogo.
 \end{itemize}
 
-\projeto{GEPAC --- Grupo de Estudos de Programação Aplicada à Ciência, USP/IFSC}{2019 -- 2021}
+\projeto{\href{https://github.com/gepac}{GEPAC} --- Grupo de Estudos de Programação Aplicada à Ciência, USP/IFSC}{2019 -- 2021}
 \begin{itemize}
-    \item \textbf{Computação científica para estudantes.} Estudantes chegavam aos laboratórios de Física sem base de programação. Co-fundei o grupo e dei as aulas introdutórias de Python científico, com material próprio. O grupo se institucionalizou, com material e projetos públicos.
+    \item Co-fundei o grupo e dei as aulas introdutórias de Python científico para estudantes de Física; o grupo se institucionalizou.
 \end{itemize}
 
 \section*{Formação Acadêmica}
@@ -99,8 +108,8 @@ Cientista de dados que leva modelos do experimento a aplicações em uso. Reestr
 
 \textbf{Machine learning e estatística:} análise de sobrevivência, link prediction em grafos, classificação, fuzzy matching, feature engineering, validação cruzada, testes estatísticos, métricas de avaliação (AUROC, AUPRC, precisão no topo) \\
 \textbf{IA aplicada:} classificação de imagens com VLM por API (OpenRouter, Groq) e local (Ollama), análise de equivalência entre modelos, integração de modelos em aplicações (FastAPI, Docker) \\
-\textbf{Python:} pandas, NumPy, SciPy, scikit-learn, XGBoost, NetworkX, Polars, FastAPI, Streamlit, pytest; PyTorch em uso acadêmico \\
-\textbf{Dados e ferramentas:} SQL, PostgreSQL, SQL Server, Docker, Git, GitHub Actions, Databricks e PySpark (básico), Kanban \\
+\textbf{Python:} pandas, NumPy, SciPy, scikit-learn, XGBoost, NetworkX, Polars, FastAPI, Streamlit, pytest; PyTorch com uso acadêmico \\
+\textbf{Dados e ferramentas:} SQL, PostgreSQL, SQL Server, Docker, Git, GitHub Actions, Databricks/PySpark (básico), Kanban (Backlog.md) \\
 \textbf{Idiomas:} português nativo; inglês para leitura técnica.
 
 \end{document}
