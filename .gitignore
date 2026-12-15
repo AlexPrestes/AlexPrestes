@@ -1,14 +1,1 @@
-*.aux
-*.tex
-*.log
-*.out
-
-trajetoria/
-
 CLAUDE.md
-
-build/
-
-vagas/
-perfis/
-referencias/
